@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=WiFiMerger
+GenericName=Connection merger
+Comment=Use all your network adapters at once
+Exec=wifimerger tray
+Icon=wifimerger
+Terminal=false
+Categories=Network;Utility;
+Keywords=network;bandwidth;tethering;wifi;ethernet;load balancing;
+StartupNotify=false
