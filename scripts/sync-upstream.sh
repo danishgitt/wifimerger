@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
-# Syncs upstream changes from https://github.com/net-merge/net-merge into the local WiFiMerger branch.
+# Syncs upstream changes from https://github.com/net-merge/net-merge into WiFiMerger.
 # Usage:
-#   scripts/sync-upstream.sh              # fetch & merge upstream/main
-#   scripts/sync-upstream.sh --check      # fetch & show incoming commits only
+#   scripts/sync-upstream.sh              # fetch, merge upstream/main, verify
+#   scripts/sync-upstream.sh --check      # fetch & preview incoming commits only
+#   scripts/sync-upstream.sh --push       # fetch, merge, verify, and push to origin/main
 set -euo pipefail
 
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
@@ -11,7 +12,13 @@ cd "$ROOT"
 REMOTE=${REMOTE:-upstream}
 BRANCH=${UPSTREAM_BRANCH:-main}
 CHECK_ONLY=0
-if [ "${1:-}" = "--check" ]; then CHECK_ONLY=1; fi
+AUTO_PUSH=0
+for arg in "$@"; do
+    case "$arg" in
+        --check) CHECK_ONLY=1 ;;
+        --push)  AUTO_PUSH=1 ;;
+    esac
+done
 
 if ! git remote get-url "$REMOTE" >/dev/null 2>&1; then
     echo "==> Adding remote $REMOTE -> https://github.com/net-merge/net-merge.git"
@@ -51,4 +58,10 @@ go vet ./...
 GOOS=linux go vet ./...
 GOOS=darwin CGO_ENABLED=0 go vet ./internal/engine ./internal/icon ./internal/logx ./internal/nics ./internal/platform ./internal/provider ./internal/state ./internal/tun ./internal/update
 go test ./...
+
+if [ "$AUTO_PUSH" -eq 1 ]; then
+    echo "==> Pushing synced changes to origin/main..."
+    git push origin main
+fi
+
 echo "==> Upstream sync complete and verified!"
