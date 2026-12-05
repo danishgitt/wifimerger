@@ -402,7 +402,7 @@ func (u *trayUI) refreshMenu(on bool, live []engine.SlotStats) {
 	if u.lastErr != "" {
 		u.setHeader("Error: " + shorten(u.lastErr, 70))
 	} else {
-		u.setHeader(fmt.Sprintf("%s  Â·  â†“%s â†‘%s Mbps", state, mbps(down), mbps(up)))
+		u.setHeader(fmt.Sprintf("%s  ·  ↓%s ↑%s Mbps", state, mbps(down), mbps(up)))
 	}
 
 	for i, r := range u.rows {
@@ -509,10 +509,10 @@ func adapterRow(s engine.SlotStats, on bool, alias, isp string) string {
 		name = alias
 	}
 	if isp != "" && isp != name {
-		name += " Â· " + shorten(isp, 45)
+		name += " · " + shorten(isp, 45)
 	}
 	// Keep the numeric traffic suffix left-to-right after an Arabic/Hebrew alias.
-	txt := fmt.Sprintf("%s\u200e  â†“%s â†‘%s", name, mbps(s.LinkIn), mbps(s.LinkOut))
+	txt := fmt.Sprintf("%s\u200e  ↓%s ↑%s", name, mbps(s.LinkIn), mbps(s.LinkOut))
 	if s.LimitMbps > 0 {
 		txt += "  max " + strconv.FormatFloat(s.LimitMbps, 'f', -1, 64)
 	}
@@ -560,9 +560,9 @@ func withV(v string) string {
 // trayTooltip lists each adapter's speed and a Total line, e.g.
 //
 //	Merging
-//	Eth 3 â†“16 â†‘0.2
-//	Eth 4 â†“79 â†‘7.0
-//	Total â†“95 â†‘7.2 Mbps
+//	Eth 3 ↓16 ↑0.2
+//	Eth 4 ↓79 ↑7.0
+//	Total ↓95 ↑7.2 Mbps
 //
 // It drops detail (the app name, then per-adapter upload, then the unit) until it fits; every
 // adapter keeps its download speed and the total is always shown.
@@ -570,21 +570,21 @@ func trayTooltip(state string, down, up float64, live []engine.SlotStats) string
 	build := func(head string, withUp bool, unit string) string {
 		lines := []string{head}
 		for _, s := range live {
-			l := shortName(s.Name) + " â†“" + mbps(s.LinkIn)
+			l := shortName(s.Name) + " ↓" + mbps(s.LinkIn)
 			if withUp {
-				l += " â†‘" + mbps(s.LinkOut)
+				l += " ↑" + mbps(s.LinkOut)
 			}
 			if s.State == "no internet" && s.State6 != "up" {
 				l += " (no net)"
 			}
 			lines = append(lines, l)
 		}
-		lines = append(lines, "Total â†“"+mbps(down)+" â†‘"+mbps(up)+unit)
+		lines = append(lines, "Total ↓"+mbps(down)+" ↑"+mbps(up)+unit)
 		return strings.Join(lines, "\n")
 	}
 	leanest := build(state, false, "")
 	for _, t := range []string{
-		build("WiFiMerger Â· "+state, true, " Mbps"),
+		build("WiFiMerger · "+state, true, " Mbps"),
 		build(state, true, " Mbps"),
 		build(state, false, " Mbps"),
 		leanest,
@@ -630,7 +630,7 @@ func shorten(s string, n int) string {
 	for i, r := range s {
 		w := utf16.RuneLen(r)
 		if units+w > n-1 {
-			return s[:i] + "â€¦"
+			return s[:i] + "…"
 		}
 		units += w
 	}

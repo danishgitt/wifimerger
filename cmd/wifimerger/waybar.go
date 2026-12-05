@@ -25,9 +25,9 @@ func waybarJSON(st *state.Status, on bool) string {
 				continue
 			}
 			down, up = down+n.LinkIn, up+n.LinkOut
-			lines = append(lines, html.EscapeString(n.Name)+"  â†“"+tray.Mbps(n.LinkIn)+" â†‘"+tray.Mbps(n.LinkOut))
+			lines = append(lines, html.EscapeString(n.Name)+"  ↓"+tray.Mbps(n.LinkIn)+" ↑"+tray.Mbps(n.LinkOut))
 		}
-		out.Text, out.Tooltip, out.Class = "â†“"+tray.Mbps(down)+" â†‘"+tray.Mbps(up), strings.Join(lines, "\n"), "on"
+		out.Text, out.Tooltip, out.Class = "↓"+tray.Mbps(down)+" ↑"+tray.Mbps(up), strings.Join(lines, "\n"), "on"
 	}
 	b, _ := json.Marshal(out)
 	return string(b)

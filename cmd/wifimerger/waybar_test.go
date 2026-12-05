@@ -17,7 +17,7 @@ func TestWaybarJSON(t *testing.T) {
 		{Name: "a<b", Present: true, LinkIn: 5e6},
 		{Name: "gone", LinkIn: 9e9},
 	}}, true)
-	for _, want := range []string{`"text":"â†“80 â†‘4.0"`, `wlo1  â†“40 â†‘4.0`, `lt;b`, `"class":"on"`} {
+	for _, want := range []string{`"text":"↓80 ↑4.0"`, `wlo1  ↓40 ↑4.0`, `lt;b`, `"class":"on"`} {
 		if !strings.Contains(got, want) {
 			t.Fatalf("missing %s in %s", want, got)
 		}

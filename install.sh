@@ -73,6 +73,11 @@ tarball() {
     elif [ -f "./cmd/wifimerger/main.go" ] && have go; then
         say "Release tarball unavailable; falling back to local Go source build"
         source_build
+    elif have go && have git; then
+        say "Release tarball unavailable; cloning $REPO to build from source"
+        git clone --depth 1 "$REPO.git" "$tmp/src" >/dev/null 2>&1
+        (cd "$tmp/src" && go build -trimpath -ldflags "-s -w" -o "$tmp/wifimerger" ./cmd/wifimerger)
+        install_binary "$tmp/wifimerger"
     else
         die "no download for $name; see $REPO/releases"
     fi

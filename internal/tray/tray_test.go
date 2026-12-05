@@ -12,7 +12,7 @@ import (
 )
 
 func TestShortenCountsUTF16AndKeepsRunesWhole(t *testing.T) {
-	s := "WiFiMerger ON  â†“12 â†‘3.4 Mbit/s"
+	s := "WiFiMerger ON  ↓12 ↑3.4 Mbit/s"
 	if got := shorten(s, 127); got != s {
 		t.Fatalf("short string changed: %q", got)
 	}
@@ -20,7 +20,7 @@ func TestShortenCountsUTF16AndKeepsRunesWhole(t *testing.T) {
 	if n := len(utf16.Encode([]rune(got))); n > 16 {
 		t.Fatalf("%q is %d UTF-16 units, want <= 16", got, n)
 	}
-	if !utf8.ValidString(got) || !strings.HasSuffix(got, "â€¦") {
+	if !utf8.ValidString(got) || !strings.HasSuffix(got, "…") {
 		t.Fatalf("bad cut: %q", got)
 	}
 }
@@ -28,7 +28,7 @@ func TestShortenCountsUTF16AndKeepsRunesWhole(t *testing.T) {
 func TestAdapterRowKeepsLiveDetailsWithAliasAndISP(t *testing.T) {
 	s := engine.SlotStats{Name: "Ethernet 5", LinkIn: 12.3 * 125000, LinkOut: 1.2 * 125000, State: "up", State6: "up", Active: 7, LimitMbps: 20}
 	got := adapterRow(s, true, "Home", "Example ISP")
-	for _, text := range []string{"Home Â· Example ISP", "â†“12", "â†‘1.2", "max 20"} {
+	for _, text := range []string{"Home · Example ISP", "↓12", "↑1.2", "max 20"} {
 		if !strings.Contains(got, text) {
 			t.Errorf("%q missing from %q", text, got)
 		}
@@ -52,11 +52,11 @@ func TestAdapterRowsAsTheWindowsMenuShowsThem(t *testing.T) {
 		want       string
 	}{
 		{engine.SlotStats{Name: "Ethernet 3", LinkIn: mbit(16), LinkOut: mbit(0.2), State: "up"}, "", "",
-			"Ethernet 3" + lrm + "  â†“16 â†‘0.2"},
+			"Ethernet 3" + lrm + "  ↓16 ↑0.2"},
 		{engine.SlotStats{Name: "Wi-Fi", LinkIn: mbit(79), LinkOut: mbit(7), State: "up", LimitMbps: 100}, "Home", "Example ISP",
-			"Home Â· Example ISP" + lrm + "  â†“79 â†‘7.0  max 100"},
+			"Home · Example ISP" + lrm + "  ↓79 ↑7.0  max 100"},
 		{engine.SlotStats{Name: "iPhone USB", LinkIn: mbit(31), LinkOut: mbit(3.1), State: "up", CoolMbps: 20}, "", "",
-			"iPhone USB" + lrm + "  â†“31 â†‘3.1  cooling 20"},
+			"iPhone USB" + lrm + "  ↓31 ↑3.1  cooling 20"},
 	} {
 		if got := adapterRow(c.s, true, c.alias, c.isp); got != c.want {
 			t.Errorf("adapterRow(%s) = %q, want %q", c.s.Name, got, c.want)
@@ -99,7 +99,7 @@ func TestTrayTooltipFitsWindowsLimit(t *testing.T) {
 	}
 	two := []engine.SlotStats{mk("Ethernet 3", 16, 0.2), mk("Ethernet 4", 79, 7)}
 	tip := trayTooltip(stateWord(true), 95*mbit, 7.2*mbit, two)
-	for _, want := range []string{"Merging", "Eth 3 â†“16 â†‘0.2", "Eth 4 â†“79 â†‘7.0", "Total â†“95 â†‘7.2 Mbps"} {
+	for _, want := range []string{"Merging", "Eth 3 ↓16 ↑0.2", "Eth 4 ↓79 ↑7.0", "Total ↓95 ↑7.2 Mbps"} {
 		if utf16Len(tip) > tooltipMax || !strings.Contains(tip, want) {
 			t.Fatalf("two adapters should fit with full detail (%q), got %d chars:\n%s", want, utf16Len(tip), tip)
 		}
@@ -109,7 +109,7 @@ func TestTrayTooltipFitsWindowsLimit(t *testing.T) {
 	if utf16Len(tip) > tooltipMax {
 		t.Fatalf("tooltip is %d chars, Windows shows only %d:\n%s", utf16Len(tip), tooltipMax+1, tip)
 	}
-	for _, want := range []string{"Paused", "Eth 3 â†“", "Eth 4 â†“", "WiFi â†“", "Eth 7 â†“", "Total â†“162 â†‘11"} {
+	for _, want := range []string{"Paused", "Eth 3 ↓", "Eth 4 ↓", "WiFi ↓", "Eth 7 ↓", "Total ↓162 ↑11"} {
 		if !strings.Contains(tip, want) {
 			t.Fatalf("every adapter keeps its download speed and the total is always shown; %q missing:\n%s", want, tip)
 		}
