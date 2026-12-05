@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>How It Works — WiFiMerger</title>
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="index.html">
+        <img src="assets/icon.svg" alt="" width="30" height="30" />
+        <span>WiFiMerger</span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="index.html#simulator">Simulator</a>
+        <a href="index.html#install">Install</a>
+        <a href="docs.html" aria-current="page">How It Works</a>
+        <a href="changelog.html">Changelog</a>
+        <button class="theme-btn" id="theme-toggle" type="button"><span>Theme:</span><strong id="theme-label">Auto</strong></button>
+      </nav>
+    </header>
+
+    <main>
+      <section style="margin-top:24px">
+        <h1>How WiFiMerger Works</h1>
+        <p class="section-lead">Architecture, scheduling mechanics, OS egress pinning, and upstream synchronization.</p>
+
+        <div class="fit">
+          <div class="card">
+            <h2>1. Virtual Adapter &amp; /1 Capture</h2>
+            <p>
+              Turning WiFiMerger ON creates a local TUN adapter named <code>wifimerger</code> (Wintun on Windows, kernel TUN on Linux, <code>utun</code> on macOS) at MTU 9000 and installs two <code>/1</code> routes (<code>0.0.0.0/1</code> and <code>128.0.0.0/1</code>) that outrank the default route without altering it.
+            </p>
+          </div>
+          <div class="card">
+            <h2>2. Userland TCP/IP &amp; Egress Pinning</h2>
+            <p>
+              Flows entering the TUN terminate inside <code>gVisor</code> (via <code>tun2socks</code>) and are re-dialed from the chosen physical NIC using <code>IP_UNICAST_IF</code> (Windows), <code>SO_BINDTOIFINDEX</code> (Linux), or <code>IP_BOUND_IF</code> (macOS) so outbound packets never loop back into the TUN.
+            </p>
+          </div>
+          <div class="card">
+            <h2>3. Weighted Flow Scheduler</h2>
+            <p>
+              Every new flow picks the healthy adapter with the lowest <code>(busy flows + 1) / weight</code>. Weights adapt every second from measured throughput—separately for IPv4 and IPv6—without running wasteful background speed tests.
+            </p>
+          </div>
+          <div class="card" id="upstream-sync">
+            <h2>4. Upstream Sync Workflow</h2>
+            <p>
+              WiFiMerger tracks <code>https://github.com/net-merge/net-merge</code> on the <code>upstream</code> git remote. Run <code>.\scripts\sync-upstream.ps1</code> (Windows) or <code>./scripts/sync-upstream.sh</code> (macOS/Linux) to pull upstream fixes cleanly.
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="foot-bottom">
+        <p>© 2026 WiFiMerger Contributors · Based on net-merge (MIT License).</p>
+        <p><a href="index.html">Back to Home</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

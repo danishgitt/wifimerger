@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Changelog — WiFiMerger</title>
+    <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="index.html">
+        <img src="assets/icon.svg" alt="" width="30" height="30" />
+        <span>WiFiMerger</span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="index.html#simulator">Simulator</a>
+        <a href="index.html#install">Install</a>
+        <a href="docs.html">How It Works</a>
+        <a href="changelog.html" aria-current="page">Changelog</a>
+        <button class="theme-btn" id="theme-toggle" type="button"><span>Theme:</span><strong id="theme-label">Auto</strong></button>
+      </nav>
+    </header>
+
+    <main>
+      <section style="margin-top:24px">
+        <h1>Changelog</h1>
+        <p class="section-lead">Release notes for WiFiMerger and synced upstream milestones from net-merge.</p>
+
+        <div class="faq-list" style="max-width:58em">
+          <article class="card">
+            <h2>[Unreleased] — WiFiMerger Edition</h2>
+            <ul>
+              <li><strong>Full WiFiMerger identity &amp; runtime isolation:</strong> unique Wintun GUID, Inno Setup AppId, <code>Global\wifimerger</code> mutex, <code>@wifimerger</code> Linux socket, <code>/var/run/wifimerger</code> macOS paths, <code>org.wifimerger.wifimerger</code> desktop/AppStream IDs, and <code>wifimerger</code> virtual interface.</li>
+              <li><strong>MIT attribution &amp; notice compliance:</strong> preserved upstream MIT copyright alongside WiFiMerger Contributors in <code>LICENSE</code> and <code>THIRD-PARTY-NOTICES.md</code>.</li>
+              <li><strong>Automated upstream sync:</strong> added <code>scripts/sync-upstream.ps1</code>, <code>scripts/sync-upstream.sh</code>, and GitHub Actions workflow tracking <code>net-merge/net-merge</code>.</li>
+              <li><strong>Interactive website:</strong> multi-OS CLI installer, live multi-link packet simulator, clickable tray previewer, and CLI command explorer.</li>
+              <li><strong>Windows adapter error clarity:</strong> clarified TUN creation failure guidance instead of blaming <code>wintun.dll</code>.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h2>[0.4.2] — 2026-11-28</h2>
+            <ul>
+              <li><strong>Fixed half-closed TCP downloads:</strong> connections where the client closes its write side early (like <code>nc</code> or download tools) no longer stop after a minute.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h2>[0.4.1] — 2026-11-28</h2>
+            <ul>
+              <li>Speed limits and <em>Cool Down Phone</em> now hold reliably under heavy load.</li>
+              <li>IPv6 failure detection when IPv4 traffic is active on the same link.</li>
+              <li>Game Mode keeps mid-match connections pinned to the gaming adapter.</li>
+              <li>Exponential backoff retries for ISP name lookups when starting offline at sign-in.</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <h2>[0.4.0] — 2026-11-27</h2>
+            <ul>
+              <li>Native Windows 11 Fluent tray menu with acrylic backdrop, rounded corners, and accessibility fallback.</li>
+              <li>Adapter type icons (Wi-Fi, Ethernet, Phone) and live taskbar speed badge (<em>Show Speed</em>).</li>
+              <li>Per-adapter ISP label lookup and display aliases (<code>wifimerger alias</code>).</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="foot-bottom">
+        <p>© 2026 WiFiMerger Contributors · Based on net-merge (MIT License).</p>
+        <p><a href="index.html">Back to Home</a></p>
+      </div>
+    </footer>
+  </body>
+</html>
