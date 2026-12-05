@@ -1,4 +1,4 @@
-﻿# Installs WiFiMerger on Windows. In PowerShell:
+# Installs WiFiMerger on Windows. In PowerShell:
 #
 #   irm https://raw.githubusercontent.com/danishgitt/wifimerger/main/install.ps1 | iex
 #
@@ -74,7 +74,7 @@ function New-StartMenuShortcut([string]$TargetDir) {
         $sc = $shell.CreateShortcut($lnkPath)
         $sc.TargetPath = Join-Path $TargetDir 'wifimerger-tray.exe'
         $sc.WorkingDirectory = $TargetDir
-        $sc.Description = 'WiFiMerger — Use all your network adapters at once'
+        $sc.Description = 'WiFiMerger - Use all your network adapters at once'
         $ico = Join-Path $TargetDir 'wifimerger.ico'
         if (Test-Path $ico) { $sc.IconLocation = $ico }
         $sc.Save()
